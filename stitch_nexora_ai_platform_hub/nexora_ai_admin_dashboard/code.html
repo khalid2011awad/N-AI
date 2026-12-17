@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — NEXORA AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-lime': '#B7D96B',
+        'on-soft-lime': '#111827',
+        'midnight-navy': '#111827',
+        'warm-ivory': '#F2F0E9',
+        'success': '#2E6B34',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#111827',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F2937',
+        'light-on-primary-container': '#F2F0E9',
+        'light-secondary': '#4C6700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCEF7E',
+        'light-on-secondary-container': '#151F00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F2F0E9',
+        'light-on-background': '#111827',
+        'light-surface': '#F2F0E9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F1',
+        'light-surface-container': '#EAE8E1',
+        'light-surface-container-high': '#E1DFD7',
+        'light-on-surface': '#111827',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#D6D3CB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F2F0E9',
+        'dark-primary': '#B7D96B',
+        'dark-on-primary': '#111827',
+        'dark-primary-container': '#1F2937',
+        'dark-on-primary-container': '#F2F0E9',
+        'dark-secondary': '#B7D96B',
+        'dark-on-secondary': '#111827',
+        'dark-secondary-container': '#384E00',
+        'dark-on-secondary-container': '#DAFE8B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111827',
+        'dark-on-background': '#F2F0E9',
+        'dark-surface': '#111827',
+        'dark-surface-container-lowest': '#0D131F',
+        'dark-surface-container-low': '#182032',
+        'dark-surface-container': '#1F2937',
+        'dark-surface-container-high': '#2B3648',
+        'dark-on-surface': '#F2F0E9',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#374151',
+        'dark-inverse-surface': '#F2F0E9',
+        'dark-inverse-on-surface': '#111827',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Sidebar -->
+  <aside class="w-full lg:w-64 shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary border-r border-dark-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVPMeFLWu8SIpXgevf4dclfzAUBRbPIVovhB5pPAzqgB2bIQJzbS55Hdsrf1RhkCm3mZc0LUHCVKFhrVXiV02GEg2BbPifjyDRUwF4r9rnXdnfNiyNOiLuuPhBy1sv4Ku7KbcdJOTFBgdtvvgXDSuYzn6uctuN2q3r_Hw4VX3fg5QydgD3l9azscxkOW9JlIkI-oIuFgK4g163Gv8dbhxXbDX62lxgU__IK4crP_fLJsrwx62pELm4nw" alt="NEXORA AI" class="h-7 w-auto">
+          <div>
+            <span class="font-headline text-title-md text-light-on-primary block">NEXORA AI</span>
+            <span class="font-label text-label-md text-soft-lime block">Admin Console</span>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Admin sections" class="flex flex-col gap-gutter-xs" id="admin-nav">
+        <button type="button" data-tab="overview" class="admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-soft-lime text-on-soft-lime font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-tab="models" class="admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded text-warm-ivory hover:bg-light-primary-container font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span>Manage AI Models</span>
+        </button>
+        <button type="button" data-tab="requests" class="admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded text-warm-ivory hover:bg-light-primary-container font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+          <span>Customer Requests</span>
+        </button>
+        <button type="button" data-tab="cloud" class="admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded text-warm-ivory hover:bg-light-primary-container font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_sync</span>
+          <span>Cloud Storage &amp; Auth</span>
+        </button>
+        <button type="button" data-tab="settings" class="admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded text-warm-ivory hover:bg-light-primary-container font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Website Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-lg border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-md text-dark-on-surface-variant">Signed in as</span>
+      <span class="font-mono text-mono-sm text-warm-ivory">nexoraai789@gmail.com</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar -->
+    <header class="px-page-margin py-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+          LocalStorage Prototype Mode — Connect Supabase in Cloud Storage tab for private cloud persistence
+        </span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined text-title-md hidden dark:inline-block">light_mode</span>
+        </button>
+        <button id="add-model-open" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>Add New Model</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-page-margin flex flex-col gap-gutter-xl">
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-panel flex flex-col gap-gutter-xl">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Platform Overview</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Real counts from your active LocalStorage dataset.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">AI Models</span>
+            <p id="stat-models" class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">6</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Categories</span>
+            <p class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">8</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Customer Inquiries</span>
+            <p class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">2</p>
+          </div>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Storage Backend</span>
+            <p id="stat-storage" class="font-headline text-headline-sm text-light-on-surface dark:text-soft-lime mt-2">LocalStorage</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manage AI Models Tab -->
+      <section id="tab-models" class="tab-panel flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">AI Models Registry</h2>
+          <input id="admin-search" type="search" placeholder="Filter models..." aria-label="Filter admin models" class="w-full sm:w-64 px-3 py-2 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm">
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Model</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Provider</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Category</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pricing</th>
+                <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-models-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Customer Requests Tab -->
+      <section id="tab-requests" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Customer Requests (nexoraai789@gmail.com)</h2>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">AI Automation Consulting — Sample Inquiry</p>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prototype record stored locally until Supabase &amp; email webhook are connected.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-soft-lime text-on-soft-lime font-label text-label-md self-start">New</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cloud Storage & Auth Tab -->
+      <section id="tab-cloud" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Cloud Storage &amp; Authentication (Supabase)</h2>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md max-w-2xl">
+          <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Connect your Supabase project to replace LocalStorage with private cloud storage accessible only to <span class="font-mono text-mono-sm">nexoraai789@gmail.com</span> via Google OAuth or Email/Password.
+          </p>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Supabase Project URL</span>
+            <input id="cloud-url" type="url" placeholder="https://xyzcompany.supabase.co" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Supabase Anon Key</span>
+            <input id="cloud-key" type="password" placeholder="eyJhbGciOi..." class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          </label>
+          <button id="save-cloud-btn" type="button" class="self-start px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">Save Cloud Configuration</button>
+          <p id="cloud-status" hidden class="text-body-sm text-light-on-surface dark:text-soft-lime"></p>
+        </div>
+      </section>
+
+      <!-- Website Settings Tab -->
+      <section id="tab-settings" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Website Settings</h2>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant max-w-2xl flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Admin Notification Email</span>
+            <input type="email" value="nexoraai789@gmail.com" readonly class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Default Language</span>
+            <select class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <option value="en">English (LTR) — Default</option>
+              <option value="ar">Arabic (RTL)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Model Modal -->
+  <div id="model-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="modal-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Add New AI Model</h2>
+        <button id="modal-close" type="button" aria-label="Close modal" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="model-form" class="flex flex-col gap-gutter-sm">
+        <input id="f-id" type="hidden">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Model Name</span>
+          <input id="f-name" type="text" required placeholder="e.g. Claude 3.7 Sonnet" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md">Provider</span>
+          <input id="f-provider" type="text" required placeholder="e.g. Anthropic" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Category</span>
+            <select id="f-cat" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <option>Text &amp; Chat</option>
+              <option>Image Generation</option>
+              <option>Video Generation</option>
+              <option>Voice &amp; Audio</option>
+              <option>Coding AI</option>
+              <option>3D &amp; Design</option>
+              <option>Productivity AI</option>
+              <option>Business AI</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Pricing</span>
+            <select id="f-pricing" class="px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <option>Freemium</option>
+              <option>Free</option>
+              <option>Open Weights</option>
+              <option>Paid</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="modal-cancel" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_RECORDS = [
+        { id: '1', name: 'Claude 3.7 Sonnet', provider: 'Anthropic', cat: 'Text & Chat', pricing: 'Freemium' },
+        { id: '2', name: 'GPT-4o', provider: 'OpenAI', cat: 'Text & Chat', pricing: 'Freemium' },
+        { id: '3', name: 'FLUX.1', provider: 'Black Forest Labs', cat: 'Image Generation', pricing: 'Open Weights' },
+        { id: '4', name: 'Runway Gen-4', provider: 'Runway', cat: 'Video Generation', pricing: 'Freemium' },
+        { id: '5', name: 'ElevenLabs', provider: 'ElevenLabs', cat: 'Voice & Audio', pricing: 'Freemium' },
+        { id: '6', name: 'Cursor', provider: 'Anysphere', cat: 'Coding AI', pricing: 'Freemium' }
+      ];
+
+      let records = DEFAULT_RECORDS.slice();
+      try {
+        const saved = localStorage.getItem('nexora_admin_models');
+        if (saved) records = JSON.parse(saved);
+      } catch (e) {}
+
+      const tbody = document.getElementById('admin-models-tbody');
+      const statModels = document.getElementById('stat-models');
+      const searchInput = document.getElementById('admin-search');
+      const modal = document.getElementById('model-modal');
+      const form = document.getElementById('model-form');
+
+      function persist() {
+        try { localStorage.setItem('nexora_admin_models', JSON.stringify(records)); } catch (e) {}
+      }
+
+      function renderTable() {
+        const q = (searchInput.value || '').toLowerCase();
+        const filtered = records.filter(function (r) {
+          return r.name.toLowerCase().includes(q) || r.provider.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q);
+        });
+        statModels.textContent = String(records.length);
+        tbody.innerHTML = '';
+        filtered.forEach(function (r) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="px-gutter-md py-3 font-medium text-light-on-surface dark:text-dark-on-surface">' + r.name + '</td>' +
+            '<td class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">' + r.provider + '</td>' +
+            '<td class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">' + r.cat + '</td>' +
+            '<td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-md">' + r.pricing + '</span></td>' +
+            '<td class="px-gutter-md py-3 text-right space-x-2">' +
+              '<button type="button" data-edit="' + r.id + '" class="font-label text-label-md text-light-on-surface dark:text-dark-primary hover:underline">Edit</button>' +
+              '<button type="button" data-del="' + r.id + '" class="font-label text-label-md text-light-error dark:text-dark-error hover:underline">Delete</button>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-edit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = records.find(function (x) { return x.id === btn.getAttribute('data-edit'); });
+            if (!item) return;
+            document.getElementById('modal-title').textContent = 'Edit AI Model';
+            document.getElementById('f-id').value = item.id;
+            document.getElementById('f-name').value = item.name;
+            document.getElementById('f-provider').value = item.provider;
+            document.getElementById('f-cat').value = item.cat;
+            document.getElementById('f-pricing').value = item.pricing;
+            modal.hidden = false;
+          });
+        });
+
+        tbody.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-del');
+            records = records.filter(function (x) { return x.id !== id; });
+            persist();
+            renderTable();
+          });
+        });
+      }
+
+      document.getElementById('add-model-open').addEventListener('click', function () {
+        document.getElementById('modal-title').textContent = 'Add New AI Model';
+        form.reset();
+        document.getElementById('f-id').value = '';
+        modal.hidden = false;
+      });
+
+      document.getElementById('modal-close').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('modal-cancel').addEventListener('click', function () { modal.hidden = true; });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = document.getElementById('f-id').value;
+        const payload = {
+          id: id || String(Date.now()),
+          name: document.getElementById('f-name').value.trim(),
+          provider: document.getElementById('f-provider').value.trim(),
+          cat: document.getElementById('f-cat').value,
+          pricing: document.getElementById('f-pricing').value
+        };
+        if (id) {
+          records = records.map(function (r) { return r.id === id ? payload : r; });
+        } else {
+          records.unshift(payload);
+        }
+        persist();
+        renderTable();
+        modal.hidden = true;
+      });
+
+      searchInput.addEventListener('input', renderTable);
+
+      document.querySelectorAll('.admin-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-tab');
+          document.querySelectorAll('.admin-tab').forEach(function (t) {
+            t.className = 'admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded text-warm-ivory hover:bg-light-primary-container font-label text-label-lg text-left';
+          });
+          tab.className = 'admin-tab flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-soft-lime text-on-soft-lime font-label text-label-lg text-left';
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.hidden = p.id !== 'tab-' + target && !(target === 'overview' && p.id === 'tab-models');
+          });
+          if (target === 'overview') {
+            document.getElementById('tab-overview').hidden = false;
+            document.getElementById('tab-models').hidden = false;
+          }
+        });
+      });
+
+      document.getElementById('save-cloud-btn').addEventListener('click', function () {
+        const url = document.getElementById('cloud-url').value.trim();
+        const status = document.getElementById('cloud-status');
+        status.hidden = false;
+        if (!url) {
+          status.textContent = 'Enter your Supabase Project URL to configure cloud sync.';
+          return;
+        }
+        try { localStorage.setItem('nexora_supabase_url', url); } catch (e) {}
+        document.getElementById('stat-storage').textContent = 'Supabase Ready';
+        status.textContent = 'Saved Supabase target (' + url + '). Deploy with your Anon Key and RLS policy for nexoraai789@gmail.com.';
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>
